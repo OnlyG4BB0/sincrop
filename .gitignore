@@ -1,0 +1,14 @@
+# Segreti e configurazione locale: non vanno mai su GitHub
+.sincrop_key
+**/local.properties
+*.jks
+*.keystore
+**/.env
+
+# Build e dipendenze
+**/build/
+**/.gradle/
+**/node_modules/
+.idea/
+*.iml
+.DS_Store

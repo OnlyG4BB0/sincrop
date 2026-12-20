@@ -1,0 +1,15 @@
+[Unit]
+Description=Sincrop call server
+After=network.target
+
+[Service]
+WorkingDirectory=/opt/sincrop
+EnvironmentFile=/opt/sincrop/.env
+ExecStart=/usr/bin/node /opt/sincrop/server.js
+Restart=always
+RestartSec=3
+User=ubuntu
+MemoryMax=120M
+
+[Install]
+WantedBy=multi-user.target

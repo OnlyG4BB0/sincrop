@@ -20,10 +20,14 @@ android {
         applicationId = "com.sincrop.dialer"
         minSdk = 29
         targetSdk = 34
-        versionCode = 3
-        versionName = "0.3.0"
+        versionCode = 4
+        versionName = "0.4.0"
         buildConfigField("String", "SINCROP_URL", "\"${localProps.getProperty("sincrop.url", "")}\"")
         buildConfigField("String", "SINCROP_KEY", "\"${localProps.getProperty("sincrop.key", "")}\"")
+        // Firebase (notifiche push): valori presi da local.properties, non dal repository
+        listOf("apiKey", "appId", "projectId", "senderId").forEach { k ->
+            buildConfigField("String", "FCM_${k.uppercase()}", "\"${localProps.getProperty("sincrop.fcm.$k", "")}\"")
+        }
     }
 
     // La chiave di firma resta fuori dal progetto: il percorso del suo file sta in local.properties.
@@ -105,4 +109,8 @@ dependencies {
     implementation("androidx.compose.material3:material3")
     implementation("androidx.compose.material:material-icons-extended")
     implementation("com.squareup.okhttp3:okhttp:4.12.0")
+    implementation(platform("com.google.firebase:firebase-bom:33.7.0"))
+    implementation("com.google.firebase:firebase-messaging")
+    // Firebase porta una versione vecchia di Fragment che rompe le richieste di permesso
+    implementation("androidx.fragment:fragment-ktx:1.8.5")
 }

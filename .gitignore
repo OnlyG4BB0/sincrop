@@ -12,3 +12,9 @@
 .idea/
 *.iml
 .DS_Store
+
+# Firebase e token push: credenziali, mai su GitHub
+**/tokens.json
+**/google-services.json
+*firebase-adminsdk*.json
+**/firebase-sa.json

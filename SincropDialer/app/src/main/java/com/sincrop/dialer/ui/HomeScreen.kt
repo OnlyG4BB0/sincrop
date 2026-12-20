@@ -173,6 +173,7 @@ fun HomeScreen(
     if (showSettings) {
         NumberDialog(myNumber.orEmpty(), onDismiss = { showSettings = false }) {
             Prefs.setMyNumber(ctx, it)
+            com.sincrop.dialer.sincrop.Push.register(ctx)
             myNumber = Prefs.myNumber(ctx)
             showSettings = false
         }

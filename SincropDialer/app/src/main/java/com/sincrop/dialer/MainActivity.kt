@@ -13,6 +13,7 @@ import androidx.activity.result.contract.ActivityResultContracts
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.setValue
+import com.sincrop.dialer.sincrop.Push
 import com.sincrop.dialer.ui.HomeScreen
 import com.sincrop.dialer.ui.SincropTheme
 
@@ -42,6 +43,7 @@ class MainActivity : ComponentActivity() {
             }
         }
         if (savedInstanceState == null) {
+            Push.register(this)
             if (isDefault) requestPermissions() else requestRole()
         }
     }
